@@ -1,0 +1,7 @@
+Name: Sameer Gera
+GitHub Username: sameergera-pro
+Discord: shade5698
+College / Year: IIIT Allahabad / 2nd Year
+Roll Number: IIT2025272
+Devices you can test on: MacBook Air (macOS)
+Something interesting about me: I enjoy solving programming problems, exploring software development, and contributing to open-source projects. I'm always interested in learning new technologies and building things.
