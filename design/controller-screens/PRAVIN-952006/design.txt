@@ -1,0 +1,63 @@
+wiiwooh — Controller Screens Design System (Issue #24)
+Designer: Pravin G (@PRAVIN-952006)
+Target Resolution: 844x390 (Phone Landscape) + 390x844 (C6 Portrait Rotate Overlay)
+Build Target: React + Tailwind CSS (Mobile Web Controller)
+
+1. FIGMA LINK (VIEW-ONLY — ANYONE WITH THE LINK CAN VIEW)
+https://www.figma.com/design/NSt8Ae1hl4WqTNH3x6NzV5/Untitled?node-id=3-18&t=iIlutTYjw6f7bhvo-1
+- Includes dedicated Figma Components page (touch buttons >= 48x48 px, sliders, toggles, player colour swatches, eyes-free fire pad, status cards) and full Controller Screens (C1–C8 + all extra states).
+
+2. COLOUR PALETTE (HEX — UNIFIED WITH HOST SCREENS)
+Surface & Chrome:
+- Background Canvas:     #090D1A (Deep Midnight Navy)
+- Card Surface:          #11172B
+- Elevated Surface:      #18213D
+- Hairline Border:       #26335A
+- Primary Text:          #F4F7FF
+- Muted Text:            #8C9BB8
+
+Brand & Semantic Accents:
+- Primary Accent:        #7C8CFF (Electric Periwinkle)
+- Secondary Accent:      #00E5FF (Neon Cyan)
+- Success / Ready:       #2CEAA3
+- Warning / Pending:     #FFD166
+- Danger / Error / Fire: #FF5E6C
+
+4 High-Contrast Player Colours:
+- Player 1 (Coral Blaze):   #FF5E6C
+- Player 2 (Electric Cyan): #00E5FF
+- Player 3 (Solar Gold):    #FFD166
+- Player 4 (Mint Pulse):    #2CEAA3
+
+3. FONTS (FREE-TO-USE GOOGLE FONTS — SIL OPEN FONT LICENSE 1.1)
+- Display / Headings / Fire Pad / Brand: Fredoka One (Regular 400)
+- UI / Labels / Buttons / Help Text:     Inter (Regular 400, Medium 500, SemiBold 600, Bold 700)
+- Room Codes / Telemetry / Values:       Courier Prime (Bold 700)
+
+4. SPACING SCALE & TOUCH ERGONOMICS (TAILWIND 4PX BASE)
+- space-1:  4px   (micro spacing)
+- space-2:  8px   (inline gap)
+- space-3:  12px  (control row gap)
+- space-4:  16px  (safe minimum gap between adjacent touch targets)
+- space-5:  20px  (landscape outer safe-area margin)
+- space-6:  24px  (panel padding)
+- Minimum Touch Target: 48x48 px across all interactive buttons, swatches (68x68 px), toggles (66px row), and slider handles.
+- Eyes-Free Play Screen (C5): Oversized right-thumb FIRE pad (356x286 px), left-thumb RECENTER pad (240x150 px), intentional center dead zone, and recessed HOLD 2s: MENU chip to eliminate accidental taps.
+
+5. INCLUDED SCREENS
+- C0-components-library.png        (1200x720 — Reusable touch components sheet)
+- C1-join.png                      (844x390 — Room code, name input, 4-colour picker, Join CTA)
+- C2-enable-motion.png             (844x390 — Default Enable Motion Controls prompt)
+- C2-enable-motion-granted.png     (844x390 — Motion permission granted)
+- C2-enable-motion-denied.png      (844x390 — Motion denied + iOS/Android site settings fix + retry)
+- C2-enable-motion-unsupported.png (844x390 — Browser unsupported + Safari/Chrome help)
+- C2-enable-motion-unavailable.png (844x390 — Sensors unavailable + HTTPS/sensor check + retry)
+- C3-calibrate.png                 (844x390 — "Hold your phone level" + horizon gauge + Calibrate CTA)
+- C3-calibrate-success.png         (844x390 — Calibration locked success state)
+- C4-lobby-wait.png                (844x390 — "You're in. Waiting for the host" + player card)
+- C5-play-screen.png               (844x390 — Eyes-free Fire + Recenter play screen, minimal chrome)
+- C6-rotate-overlay.png            (390x844 — Portrait "Rotate your phone" overlay)
+- C7-settings.png                  (844x390 — Sensitivity, Dead Zone, Invert X/Y, Reset to Defaults)
+- C8-status-disconnected.png       (844x390 — Disconnected + Reconnect CTA)
+- C8-status-reconnecting.png       (844x390 — "Host reconnecting..." status)
+- C8-status-kicked.png             (844x390 — Kicked from room + Join Another Room CTA)
