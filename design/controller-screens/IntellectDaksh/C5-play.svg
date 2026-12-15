@@ -1,0 +1,32 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 844 390" width="844" height="390">
+  <defs>
+    <pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse">
+      <circle cx="8" cy="8" r="1.2" fill="#8E9AFF" fill-opacity="0.12"/>
+    </pattern>
+  </defs>
+  <!-- Phone Landscape Chassis -->
+  <rect width="844" height="390" rx="28" fill="#090B16"/>
+  <rect width="844" height="390" rx="28" fill="url(#dots)"/>
+  <rect x="4" y="4" width="836" height="382" rx="24" fill="none" stroke="#2D3558" stroke-width="3"/>
+
+  <!-- Minimal Top Status Strip (Eyes-Free: zero clutter near thumbs) -->
+  <circle cx="34" cy="28" r="6" fill="#FF4D79"/>
+  <text x="50" y="34" font-family="Consolas, monospace" font-size="14" font-weight="700" fill="#9AA4D6">P1 DAKSH  //  ROOM KR7X</text>
+  <rect x="760" y="12" width="60" height="48" rx="8" fill="#12162B" stroke="#36406E" stroke-width="2"/>
+  <text x="790" y="41" font-family="Consolas, monospace" font-size="13" font-weight="700" fill="#9AA4D6" text-anchor="middle">SET</text>
+
+  <!-- Left Thumb: Tactile Beveled RECENTER Pad (224x176, >= 48x48) -->
+  <rect x="48" y="114" width="224" height="176" rx="20" fill="#05060C"/>
+  <rect x="48" y="104" width="224" height="176" rx="20" fill="#171C36" stroke="#8E9AFF" stroke-width="3"/>
+  <circle cx="160" cy="172" r="24" fill="none" stroke="#8E9AFF" stroke-width="3"/>
+  <line x1="160" y1="138" x2="160" y2="206" stroke="#8E9AFF" stroke-width="3"/>
+  <line x1="126" y1="172" x2="194" y2="172" stroke="#8E9AFF" stroke-width="3"/>
+  <text x="160" y="248" font-family="Consolas, monospace" font-size="22" font-weight="700" fill="#F4F6FF" text-anchor="middle" letter-spacing="2">RECENTER</text>
+
+  <!-- Right Thumb: Giant Tactile Arcade FIRE Trigger (372x270) -->
+  <rect x="424" y="78" width="372" height="270" rx="28" fill="#7A1330"/>
+  <rect x="424" y="64" width="372" height="270" rx="28" fill="#FF3B6B" stroke="#FF99B3" stroke-width="4"/>
+  <rect x="444" y="84" width="332" height="230" rx="18" fill="none" stroke="#FFFFFF" stroke-opacity="0.24" stroke-width="2"/>
+  <text x="610" y="216" font-family="Consolas, monospace" font-size="68" font-weight="700" fill="#FFFFFF" text-anchor="middle" letter-spacing="8">FIRE</text>
+  <text x="610" y="264" font-family="Consolas, monospace" font-size="14" font-weight="700" fill="#FFE0E8" text-anchor="middle" letter-spacing="3">HOLD OR TAP TO SHOOT</text>
+</svg>
