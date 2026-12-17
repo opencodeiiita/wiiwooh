@@ -1,0 +1,257 @@
+wiiwooh Host Screens Design Specification
+==========================================
+
+FIGMA VIEW-ONLY LINK
+--------------------
+https://www.figma.com/design/uGUfJ4BHuDR25YHxVIeJFi
+
+(Host screens file: "wiiwooh host screens - yugkartik007")
+
+COLOR PALETTE (HEX)
+-------------------
+Primary Background:     #0a0a12   (near-black navy)
+Secondary Background:   #11111a
+Tertiary Background:    #181824   (cards, panels)
+Elevated Background:    #1e1e2e   (modals, dropdowns)
+
+Accent Primary:         #7c5cff   (periwinkle)
+Accent Primary Hover:   #937aff
+Accent Primary Active:  #6448e8
+Accent Glow:            rgba(124, 92, 255, 0.4)
+Accent Subtle:          rgba(124, 92, 255, 0.12)
+
+Text Primary:           #f5f5fa
+Text Secondary:         #a8a8c0
+Text Muted:             #6b6b80
+Text Inverse:           #0a0a12   (on accent)
+
+Border Subtle:          #2a2a3e
+Border Default:         #3a3a52
+Border Focus:           #7c5cff
+
+PLAYER COLORS (4 distinct, accessible)
+--------------------------------------
+Player 1 (Coral Red):   #ff4757
+Player 2 (Emerald Green): #2ed573
+Player 3 (Amber Orange):  #ffa502
+Player 4 (Sky Blue):    #70a1ff
+
+SEMANTIC COLORS
+---------------
+Success:  #2ed573
+Warning:  #ffa502
+Error:    #ff4757
+Info:     #70a1ff
+
+TYPOGRAPHY
+----------
+Display Font:  Space Grotesk (Google Fonts, OFL) — weights 400, 500, 600, 700
+UI Font:       Outfit (Google Fonts, OFL) — weights 400, 500, 600, 700
+Mono Font:     JetBrains Mono (Google Fonts, OFL) — weights 400, 500, 600
+
+All fonts are free-to-use (Open Font License), downloaded locally for deterministic rendering.
+
+FONT SCALE (clamped for 1920×1080)
+----------------------------------
+XS:     12px   (0.85vw clamp)
+SM:     14px   (1vw clamp)
+BASE:   16px   (1.15vw clamp)
+LG:     18px   (1.3vw clamp)
+XL:     24px   (1.6vw clamp)
+2XL:    32px   (2.2vw clamp)
+3XL:    44px   (2.8vw clamp)
+4XL:    60px   (3.5vw clamp)
+5XL:    80px   (4.5vw clamp)
+6XL:    120px  (6vw clamp)
+7XL:    180px
+8XL:    280px
+
+SPACING SCALE (4px base unit)
+-----------------------------
+1:  4px   (--space-1)
+2:  8px   (--space-2)
+3:  12px  (--space-3)
+4:  16px  (--space-4)
+5:  20px  (--space-5)
+6:  24px  (--space-6)
+8:  32px  (--space-8)
+10: 40px  (--space-10)
+12: 48px  (--space-12)
+16: 64px  (--space-16)
+20: 80px  (--space-20)
+24: 96px  (--space-24)
+32: 128px (--space-32)
+
+BORDER RADIUS
+-------------
+SM:  6px   (--radius-sm)
+MD:  10px  (--radius-md)
+LG:  16px  (--radius-lg)
+XL:  24px  (--radius-xl)
+FULL: 9999px (--radius-full)
+
+SHADOWS
+-------
+SM:  0 2px 8px rgba(0,0,0,0.25)
+MD:  0 8px 24px rgba(0,0,0,0.35)
+LG:  0 16px 48px rgba(0,0,0,0.45)
+GLOW: 0 0 32px rgba(124, 92, 255, 0.4)
+GLOW LG: 0 0 64px rgba(124, 92, 255, 0.4)
+
+TRANSITIONS
+-----------
+Fast:  120ms ease-out
+Base:  200ms ease-out
+Slow:  320ms ease-out
+
+SCREENS DELIVERED (1920×1080 PNG)
+---------------------------------
+H1-landing.png                    — Landing / Create Room (QR code, room code, create button)
+H2-lobby.png                      — Lobby (4 players, 2 ready, 1 connecting, 1 empty; mode/game selectors; Start enabled)
+H2-lobby-start-disabled.png       — Lobby Start Disabled state (tooltip: "Waiting for 1 more player to join")
+H3-countdown.png                  — 3-2-1-GO countdown overlay with animated rings
+H4-fruit-slash-hud.png            — Fruit Slash HUD (circular timer, 4 player scores with colors)
+H5-target-rush-hud.png            — Target Rush HUD (timer bar, 4 horizontal score cards with crosshairs, stats row)
+H6-results.png                    — Results (ranked 1-4, winner badge, disconnected mark for P4, Play Again / Back to Lobby)
+H7-host-problem.png               — Host Problem composite (3 states via tabs)
+H7-host-problem-disconnected.png  — Disconnected state (retry + back to menu)
+H7-host-problem-reconnecting.png  — Host Reconnecting… (spinner, progress dots, wait/leave)
+H7-host-problem-kicked.png        — Kicked from Room (join another / create new)
+
+REUSABLE COMPONENTS (Figma Components Page)
+-------------------------------------------
+Buttons:
+  - Primary (with glow, hover/active/disabled states)
+  - Secondary (border, hover)
+  - Ghost (transparent, hover)
+  - Danger (error color, hover)
+  - Sizes: default, lg, xl, icon, full-width
+
+Cards:
+  - Base (bg-tertiary, subtle border, hover elevation)
+  - Elevated (bg-elevated, lg shadow)
+
+Player Chip:
+  - 4 color variants (matching player colors)
+  - Ready state with pulsing dot animation
+  - Includes role pill (Host)
+
+Pills / Badges:
+  - Mode pill (accent background)
+  - Status pills: ready (green), waiting (amber), error (red), default
+
+Inputs:
+  - Text input (focus ring, error state, placeholder)
+  - Label + hint pattern
+
+Color Picker:
+  - 56×56px options, selected ring + glow
+
+Sliders:
+  - Custom thumb (20px with glow), track, value display
+
+Toggles:
+  - Animated thumb (56×30 track), checked/unchecked, focus
+
+Player Card:
+  - Avatar (colored gradient + initial)
+  - Name (truncated)
+  - Status row (player chip + mode/status pill)
+  - Kick button (icon, danger)
+  - Host crown indicator
+
+Rank Card:
+  - Rank medal (1=gold, 2=silver, 3=bronze, 4=default)
+  - Avatar, name, score, accuracy, hits
+  - Winner highlight (amber border + gradient bg)
+  - Disconnected state (dashed border, opacity, red dot)
+
+Timer Components:
+  - Circular SVG timer (stroke-dasharray animation, color thresholds)
+  - Horizontal timer bar (gradient fill, quarter markers, color thresholds)
+
+Layout Primitives:
+  - Auto-layout frames (vertical/horizontal)
+  - Grid (4-column player grid)
+  - Wrapper frames with centered positioning
+
+ANIMATIONS SPECIFIED
+--------------------
+- countdownPop: 3-2-1-GO elastic scale + fade (1s each, staggered)
+- pulse-ring: expanding ring fade (2s loop)
+- float: gentle Y translation (3s ease-in-out loop)
+- pulse: dot opacity (1.5s loop)
+- progress-pulse: staggered dot scale (1.4s loop)
+- crosshair-pulse: scale + opacity (2s loop)
+- confetti-fall: rotate + translate Y (2.5-4s)
+- spin: 360° rotation (1s linear)
+- progress dots: 3-dot staggered pulse
+- shimmer: background-position sweep
+- hover/tap transforms on all interactive elements
+
+IMPLEMENTATION NOTES FOR REACT + TAILWIND + PHASER
+--------------------------------------------------
+1. All colors use CSS custom properties — map directly to Tailwind config `extend.colors`
+2. Spacing scale maps 1:1 to Tailwind `spacing` (4px base)
+3. Border radius values map to Tailwind `borderRadius`
+4. Shadows map to Tailwind `boxShadow`
+5. Transitions map to Tailwind `transitionDuration` + `transitionTimingFunction`
+6. Fonts loaded via `@font-face` in globals.css (local TTFs included)
+7. Player colors available as semantic color aliases (`player-1`, `player-2`, etc.)
+8. Components designed as React components with variant props (cva/class-variance-authority recommended)
+9. Timer components use `requestAnimationFrame` or Phaser timer events for smooth animation
+10. Game canvas area (H4, H5) left as transparent overlay — Phaser canvas mounts underneath
+11. All interactive states (hover, focus, disabled, active) explicitly defined
+12. Touch targets ≥ 48×48px on all buttons (verified: min btn height 48px with padding)
+13. No Nintendo/Wii imagery — original geometric logo (3D cube wireframe)
+14. Accessible contrast ratios (WCAG AA+) on all text/background combinations
+15. Reduced-motion respected via `prefers-reduced-motion` media query (animations disable)
+
+FILE STRUCTURE FOR REPO
+-----------------------
+design/host-screens/yugkartik007/
+  H1-landing.png
+  H2-lobby.png
+  H2-lobby-start-disabled.png
+  H3-countdown.png
+  H4-fruit-slash-hud.png
+  H5-target-rush-hud.png
+  H6-results.png
+  H7-host-problem.png
+  H7-host-problem-disconnected.png
+  H7-host-problem-reconnecting.png
+  H7-host-problem-kicked.png
+  design.txt          (this file)
+  fonts.css           (local @font-face definitions)
+  fonts/              (11 TTF files: Space Grotesk 400-700, Outfit 400-700, JetBrains Mono 400-600)
+
+FIGMA FILE STRUCTURE
+--------------------
+Pages:
+  1. Components — all reusable components as variants/sets
+  2. H1 Landing — Create Room screen
+  3. H2 Lobby — Main lobby + Start Disabled variant
+  4. H3 Countdown — 3-2-1-GO overlay
+  5. H4 Fruit Slash HUD
+  6. H5 Target Rush HUD
+  7. H6 Results
+  8. H7 Host Problems — 3 states as frames
+
+Components Page contains:
+  - Button (component set: variant=primary/secondary/ghost/danger × size=default/lg/xl/icon/full × state=default/hover/active/disabled/focus)
+  - Card (component set: variant=base/elevated)
+  - PlayerChip (component set: color=1/2/3/4 × state=default/ready)
+  - Pill (component set: variant=mode/status-ready/status-waiting/status-error/default)
+  - Input (component: state=default/focus/error/disabled)
+  - ColorOption (component: state=default/hover/selected/focus)
+  - Slider (component: state=default/hover/focus/disabled)
+  - Toggle (component: state=default/hover/focus/checked/disabled)
+  - PlayerCard (component set: variant=filled/empty/host × status=ready/waiting/disconnected)
+  - RankCard (component set: rank=1/2/3/4 × state=default/winner/disconnected)
+  - TimerCircular (component)
+  - TimerBar (component)
+  - Logo (component)
+
+LICENSE
+-------
+All design work is original. Fonts: Space Grotesk (OFL), Outfit (OFL), JetBrains Mono (OFL). No Nintendo or Wii imagery, names, or logos used.
