@@ -63,7 +63,7 @@ Phone motion sensors only work on HTTPS. We use mkcert to make a certificate you
    `certs/` is git-ignored. **Never commit certificates or keys.**
 4. **Trust the CA on your phone.** Run `mkcert -CAROOT` and take `rootCA.pem` from that folder to your phone (email or cloud drive). **Never share `rootCA-key.pem`.**
    - **iPhone:** open the file in Mail or Safari, install the profile in Settings, then turn on full trust in *Settings → General → About → Certificate Trust Settings*. (Tested.)
-   - **Android:** *Settings → Security → Install a certificate → CA certificate*. (Not yet tested. Reports welcome!)
+   - **Android:** *Settings → Security and Privacy → More Security and Privacy → Encryption and credentials → Install a certificate → CA certificate*. (Tested)
 5. Restart `npm run dev` and check that the terminal shows an `https://` address.
 6. **Test motion:** on your phone, open `https://<your-LAN-IP>:5173/motion-test.html`, tap **Enable Motion**, and tilt the phone. `Secure context` should be `true` and the values should change.
 
