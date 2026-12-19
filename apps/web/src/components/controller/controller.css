@@ -1,0 +1,342 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap");
+
+.controller,
+.controller-preview {
+  --color-bg: #0d1117;
+  --shell: #121526;
+  --bezel: #232842;
+  --primary: #6657ff;
+  --primary-end: #4b3beb;
+  --mint: #14d9b5;
+  --color-muted: #7d859e;
+  --warning: #f59e0b;
+  --danger: #ef4444;
+  --color-accent: var(--mint);
+  font-family: Inter, system-ui, sans-serif;
+}
+.controller :is(strong, h1, h2) {
+  font-family: var(--font-sans);
+}
+.controller strong {
+  font-size: clamp(17px, 2.25vw, 22px);
+}
+.controller .tagline {
+  color: var(--color-muted);
+  font-size: clamp(13px, 1.7vw, 16px);
+}
+.controller-preview {
+  position: fixed;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  min-height: 48px;
+  min-width: 48px;
+  background: transparent;
+  color: var(--color-muted);
+  font: 500 11px var(--font-mono);
+  padding-top: 22px;
+  appearance: none;
+  text-align: center;
+  cursor: pointer;
+}
+.controller-preview option {
+  background: var(--color-bg);
+}
+.controller :is(button, input):focus-visible {
+  outline: 2px solid var(--mint);
+  outline-offset: 3px;
+}
+.controller {
+  height: 100dvh;
+  max-width: 1050px;
+  margin: auto;
+  padding: 0 4.6vw 7dvh;
+  box-shadow:
+    inset 0 0 0 5px var(--shell),
+    inset 0 0 0 7px var(--bezel),
+    0 0 0 100vmax var(--color-bg);
+  background: var(--color-bg);
+  border: 2px solid var(--bezel);
+  border-radius: 28px;
+  display: flex;
+  flex-direction: column;
+}
+.controller header {
+  height: 18dvh;
+  flex: none;
+}
+.controller .deck {
+  position: relative;
+  background: var(--shell);
+  border: 2px solid var(--bezel);
+  border-radius: 14px;
+  box-shadow:
+    inset 0 4px 8px var(--color-bg),
+    0 2px 2px var(--bezel);
+}
+.landscape-screen .deck {
+  flex: 1;
+  gap: 3vw;
+  padding: 3.4dvh 2.8vw;
+}
+.landscape-screen .deck::before,
+.landscape-screen .deck::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  height: 85%;
+  width: 2.6vw;
+  border-radius: 10px;
+  background: repeating-linear-gradient(var(--bezel) 0 3px, var(--shell) 3px 16px);
+  border: 2px solid var(--bezel);
+}
+.landscape-screen .deck::before {
+  left: -3.7vw;
+}
+.landscape-screen .deck::after {
+  right: -3.7vw;
+}
+.controller .action,
+.controller .swatch,
+.controller input {
+  min-height: 48px;
+  min-width: 48px;
+  border-radius: 7px;
+  font-weight: 700;
+  border: 2px solid var(--bezel);
+  box-shadow: 0 4px 0 var(--color-bg);
+  color: var(--color-ink);
+}
+.controller button {
+  cursor: pointer;
+}
+.controller button:active:enabled {
+  transform: translateY(2px);
+}
+.controller button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+.controller .action {
+  background: linear-gradient(var(--primary), var(--primary-end));
+  text-transform: uppercase;
+  font-size: clamp(14px, 2vw, 20px);
+  min-height: clamp(48px, 14dvh, 62px);
+}
+.controller .secondary {
+  background: var(--shell);
+}
+.controller .join-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  row-gap: 2dvh;
+  column-gap: 6vw;
+  align-content: space-between;
+  color: var(--color-muted);
+  font-size: clamp(14px, 2vw, 18px);
+  background:
+    linear-gradient(90deg, transparent 49.8%, var(--bezel) 50%, transparent 50.2%), var(--shell);
+}
+.join-grid input {
+  width: 100%;
+  display: block;
+  margin-top: 4px;
+  background: var(--color-bg);
+  padding: 0 12px;
+  font-size: 22px;
+  min-height: clamp(48px, 14dvh, 60px);
+  box-shadow: inset 0 3px 4px var(--color-bg);
+}
+.join-grid .swatch {
+  width: clamp(48px, 6.6vw, 64px);
+  aspect-ratio: 1;
+  font: 700 12px var(--font-mono);
+}
+.controller .instrument {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+  align-items: center;
+  border: 2px solid var(--bezel);
+  border-radius: 12px;
+  padding: 1vw;
+  color: var(--color-muted);
+  font-size: clamp(12px, 1.6vw, 16px);
+}
+.dial {
+  display: grid;
+  place-items: center;
+  width: min(14vw, 32dvh);
+  aspect-ratio: 1;
+  border: 3px solid;
+  border-radius: 50%;
+
+  box-shadow:
+    0 0 0 8px var(--color-bg),
+    0 0 0 12px var(--bezel);
+}
+.readout {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: 3dvh;
+}
+.readout .indicator {
+  align-self: start;
+  background: var(--color-bg);
+  padding: 4px 12px;
+  border: 2px solid var(--bezel);
+  border-radius: 6px;
+  font-size: 14px;
+  text-transform: uppercase;
+  font-weight: 700;
+}
+.readout h2 {
+  font-size: clamp(22px, 3.3vw, 34px);
+  text-transform: uppercase;
+  font-weight: 700;
+  line-height: 1.1;
+}
+.readout p {
+  flex: 1;
+  color: var(--color-muted);
+  font-size: clamp(15px, 2vw, 21px);
+  line-height: 1.3;
+}
+.level {
+  position: relative;
+  width: 100%;
+  height: 20dvh;
+  border: 3px solid var(--bezel);
+  border-radius: 99px;
+  background: var(--color-bg);
+  display: grid;
+  place-items: center;
+}
+.level::before {
+  content: "";
+  width: 90%;
+  height: 16px;
+  background:
+    linear-gradient(currentColor, currentColor) center/100% 1px no-repeat,
+    repeating-linear-gradient(90deg, var(--bezel) 0 1px, transparent 1px 10%);
+}
+.level::after {
+  content: "";
+  position: absolute;
+  width: 22%;
+  height: 62%;
+  border-inline: 2px solid var(--color-ink);
+}
+.level span {
+  position: absolute;
+  transform: translateX(-50%);
+  background: var(--mint);
+  color: var(--color-bg);
+  height: 57%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 24px;
+}
+.controller.rotate-screen {
+  justify-content: center;
+  align-items: center;
+  gap: 6dvh;
+}
+.rotate-screen section {
+  max-width: 340px;
+}
+@media (orientation: portrait) {
+  .landscape-screen {
+    display: none;
+  }
+}
+@media (orientation: landscape) {
+  .rotate-screen section {
+    flex-direction: row;
+    max-width: none;
+    padding: 16px;
+  }
+}
+
+.join-grid fieldset > div {
+  justify-content: flex-start;
+  gap: clamp(8px, 1.4vw, 16px);
+}
+.join-grid fieldset {
+  min-width: 0;
+}
+.join-grid small {
+  font-size: clamp(11px, 1.45vw, 14px);
+}
+.code-field {
+  display: block;
+  position: relative;
+  margin-top: 4px;
+  container-type: inline-size;
+}
+.code-boxes {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2.5%;
+  pointer-events: none;
+}
+.code-boxes span {
+  display: grid;
+  place-items: center;
+  height: clamp(52px, 16dvh, 70px);
+  background: var(--color-bg);
+  color: var(--color-ink);
+  border: 2px solid var(--bezel);
+  border-radius: 7px;
+  box-shadow:
+    inset 0 4px 5px var(--color-bg),
+    0 2px var(--bezel);
+  font: 700 clamp(26px, 4vw, 38px) var(--font-mono);
+}
+.code-field input {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  font: 700 10cqw var(--font-mono);
+  letter-spacing: 19.625cqw;
+  padding: 0 0 0 8.56cqw;
+  border: none;
+}
+.code-field:focus-within .current {
+  border-color: var(--mint);
+  box-shadow: 0 0 0 1px var(--mint);
+}
+.controller .indicator {
+  color: var(--color-ink);
+  font-size: clamp(12px, 1.6vw, 15px);
+}
+.controller .instrument {
+  box-shadow: inset 0 3px 5px var(--color-bg);
+}
+.controller .dial {
+  outline: 2px solid var(--bezel);
+  outline-offset: 10px;
+}
+.controller .readout .action {
+  font-size: clamp(14px, 1.8vw, 18px);
+}
+.rotate-screen .tagline {
+  margin-top: -4dvh;
+}
+@media (orientation: landscape) {
+  .controller.rotate-screen {
+    gap: 2dvh;
+    padding-bottom: 5dvh;
+  }
+  .rotate-screen .tagline {
+    margin-top: 0;
+  }
+  .rotate-screen section svg {
+    flex-shrink: 0;
+  }
+}
