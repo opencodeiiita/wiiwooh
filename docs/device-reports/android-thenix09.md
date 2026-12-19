@@ -1,10 +1,6 @@
-\#Android Motion Sensor Test Report
+﻿# Android Motion Sensor Test Report
 
-
-
-\##Device Details
-
-
+# # Device Details
 
 Tested by: thenix09
 
@@ -18,31 +14,23 @@ Test date: 19 December 2026
 
 Orientation: Landscape, with the original top of the phone pointing left
 
+# # HTTPS and Certificate Setup
 
+1. Installed mkcert v1.4.4 on Windows.
 
-\##HTTPS and Certificate Setup
+2. Created a local CA using `mkcert -install`.
 
+3. Generated HTTPS certificates using the laptop's Wi-Fi IP.
 
+4. Transferred `rootCA.pem` to the phone using USB.
 
-1.Installed mkcert v1.4.4 on Windows.
+5. Installed the CA certificate through Android settings.
 
-2.Created a local CA using `mkcert -install`.
+6. Connected both devices to the same Wi-Fi network.
 
-3.Generated HTTPS certificates using the laptop's Wi-Fi IP.
+7. Started the development server and opened the motion test page in Chrome.
 
-4.Transferred `rootCA.pem` to the phone using USB.
-
-5.Installed the CA certificate through Android settings.
-
-6.Connected both devices to the same Wi-Fi network.
-
-7.Started the development server and opened the motion test page in Chrome.
-
-
-
-\## Motion Sensor Readings
-
-
+# # Motion Sensor Readings
 
 | Movement | Beta | Gamma | rotA | rotB | rotG |
 
@@ -61,36 +49,34 @@ Orientation: Landscape, with the original top of the phone pointing left
 | Swing | -4.9 | -84.7 | 16 | 0 | 9 |
 
 
+## Peak Swing Rotation
 
-The swing readings are instantaneous samples, not verified peak values.
+Highest absolute values observed in sampled video frames:
 
+- rotA: 249 degrees/sec
+- rotB: 83 degrees/sec
+- rotG: 146 degrees/sec
 
+These values were obtained from the recorded swing test by sampling five frames per second.
 
-\## Observations
+# # Observations
 
+- Both orientation and motion permissions were granted.
 
+- Beta became negative during left tilt and positive during right tilt.
 
-\- Both orientation and motion permissions were granted.
+- Gamma changed significantly during forward and backward movements.
 
-\- Beta became negative during left tilt and positive during right tilt.
+- Rotation readings changed when the phone was moved.
 
-\- Gamma changed significantly during forward and backward movements.
+- The event counters reached 8,034 orientation events and 32,789 motion events.
 
-\- Rotation readings changed when the phone was moved.
+- The HTTPS certificate setup worked successfully on Android.
 
-\- The event counters reached 8,034 orientation events and 32,789 motion events.
+# # Result
 
-\- The HTTPS certificate setup worked successfully on Android.
-
-
-
-\## Result
-
-
-
-PASS:Android Chrome successfully reported orientation and motion sensor data over HTTPS.
-
-
+PASS: Android Chrome successfully reported orientation and motion sensor data over HTTPS.
 
 A screen recording demonstrating the sensor response will be attached to the pull request.
+
 
