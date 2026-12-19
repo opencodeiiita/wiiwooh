@@ -1,0 +1,6 @@
+Name: Neer patel
+GitHub Username: neerpatel2255
+Discord: neer_76823
+College / Year: VIT Chennai, 2nd year
+Devices you can test on: Ubuntu laptop with firefox, android with Chrome
+Something interesting about me: I’m new to open source. I’m learning JavaScript and TypeScript, and this is my first contribution through OpenCode.
