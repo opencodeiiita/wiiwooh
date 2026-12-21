@@ -140,19 +140,4 @@ To verify that you have read the full contribution guidelines, you must include 
 - Found a bug or a security problem? Use the **Issues** tab, or see [SECURITY.md](SECURITY.md) for private reports.
 - Please follow our [Code of Conduct](CODE_OF_CONDUCT.md).
 
-Happy contributing to **wiiwooh**! 🕹️
-
----
-- Do not edit `.github/workflows/pr-validation.yml`.
-- If not, the bot warns you. **Edit the same PR description.** Do **not** close and open a new PR unless a maintainer asks.
-### Short Description
-
-## 🤖 PR Validation Bot
-
----
-
-Attach any required screenshots, screen recordings, or live links.
-```
-Briefly describe what you did to resolve this issue.
-### Screenshots / GIFs / Proof of Work
-
+Happy contributing to **wiiwooh**!
