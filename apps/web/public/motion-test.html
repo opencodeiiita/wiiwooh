@@ -13,16 +13,24 @@
   <p>Secure context: <b id="secure"></b></p>
   <button id="btn">Enable Motion</button>
   <p>Status: <b id="status">not requested</b></p>
+  <ul>
+  <li><b>alpha</b> (0 to 360): turn around the axis coming out of the screen, like spinning a flat phone on a table.</li>
+  <li><b>beta</b> (-180 to 180): front-back tilt, measured with the phone in portrait.</li>
+  <li><b>gamma</b> (-90 to 90): left-right tilt, measured with the phone in portrait.</li>
+  <li><b>rotA / rotB / rotG</b>: how fast the phone is rotating (degrees per second). 0 when still.</li>
+</ul>
+<p>In landscape, beta and gamma swap roles.</p>
   <pre id="out">waiting...</pre>
 
   <script>
     const $ = (id) => document.getElementById(id);
     $("secure").textContent = window.isSecureContext;
 
-    const data = { beta: 0, gamma: 0, rotA: 0, rotB: 0, rotG: 0, orientEvents: 0, motionEvents: 0 };
+    const data = { alpha: 0, beta: 0, gamma: 0, rotA: 0, rotB: 0, rotG: 0, orientEvents: 0, motionEvents: 0 };
 
     function start() {
       addEventListener("deviceorientation", (e) => {
+        data.alpha = e.alpha?.toFixed(1);
         data.beta = e.beta?.toFixed(1);
         data.gamma = e.gamma?.toFixed(1);
         data.orientEvents++;
