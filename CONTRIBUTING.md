@@ -140,4 +140,4 @@ To verify that you have read the full contribution guidelines, you must include 
 - Found a bug or a security problem? Use the **Issues** tab, or see [SECURITY.md](SECURITY.md) for private reports.
 - Please follow our [Code of Conduct](CODE_OF_CONDUCT.md).
 
-Happy contributing to **wiiwooh**!
+Happy contributing to **wiiwooh**! 🕹️
