@@ -1,0 +1,7 @@
+Name: Sameer
+GitHub Username: s4meer-dev
+Discord: fw.sameer
+College / Year: KLH University / 2nd Year
+Roll Number (IIITA students only): 2510030059
+Devices you can test on (e.g. Android Chrome, iPhone Safari): Windows Desktop Chrome, Android Chrome (OPPO CPH2527)
+Something interesting about me: 2nd year CSE (AI & ML) student who enjoys building full-stack apps and late-night open-source sprints.
