@@ -6,6 +6,7 @@ type ControllerShellProps = {
   title: string;
   step: string;
   showTagline?: boolean;
+  rightSlot?: ReactNode;
   children: ReactNode;
 };
 
@@ -13,6 +14,7 @@ export function ControllerShell({
   title,
   step,
   showTagline = true,
+  rightSlot,
   children,
 }: ControllerShellProps) {
   return (
@@ -47,12 +49,14 @@ export function ControllerShell({
               </span>
             )}
           </div>
-          <span
-            className="text-[11px] font-bold tracking-widest text-[#7D859E]"
-            style={{ fontFamily: '"JetBrains Mono", ui-monospace, monospace' }}
-          >
-            PLAYER LINK / {step}
-          </span>
+          {rightSlot ?? (
+            <span
+              className="text-[11px] font-bold tracking-widest text-[#7D859E]"
+              style={{ fontFamily: '"JetBrains Mono", ui-monospace, monospace' }}
+            >
+              PLAYER LINK / {step}
+            </span>
+          )}
         </header>
 
         {/* Main Body with Left/Right Grip Rails */}
