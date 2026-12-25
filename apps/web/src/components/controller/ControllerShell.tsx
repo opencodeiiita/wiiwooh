@@ -3,16 +3,22 @@ import "./controller.css";
 import { WiiwoohLogoMark } from "./WiiwoohBrand";
 
 type ControllerShellProps = {
-  title: string;
-  step: string;
+  title?: string;
+  step?: string;
   showTagline?: boolean;
+  showBrand?: boolean;
+  headerCenter?: ReactNode;
+  headerRight?: ReactNode;
   children: ReactNode;
 };
 
 export function ControllerShell({
-  title,
-  step,
+  title = "",
+  step = "01",
   showTagline = true,
+  showBrand = true,
+  headerCenter,
+  headerRight,
   children,
 }: ControllerShellProps) {
   return (
@@ -22,37 +28,48 @@ export function ControllerShell({
     >
       <div className="relative flex h-full max-h-[358px] w-full max-w-[828px] flex-col rounded-[22px] border border-[#232842] bg-[#121526] p-2.5 shadow-2xl sm:p-3">
         {/* Top Hardware Header */}
-        <header className="mb-2 flex shrink-0 items-center justify-between px-1.5">
-          <div className="flex items-center gap-2.5 sm:gap-3">
-            <div className="flex items-center gap-2">
-              <WiiwoohLogoMark className="size-6 shrink-0" />
-              <span
-                className="text-sm font-bold tracking-tight text-white"
-                style={{ fontFamily: '"Plus Jakarta Sans", sans-serif' }}
-              >
-                wiiwooh
-              </span>
+        <header className="mb-2 flex min-h-8 shrink-0 items-center justify-between gap-2 px-1.5">
+          {showBrand ? (
+            <div className="flex items-center gap-2.5 sm:gap-3">
+              <div className="flex items-center gap-2">
+                <WiiwoohLogoMark className="size-6 shrink-0" />
+                <span
+                  className="text-sm font-bold tracking-tight text-white"
+                  style={{ fontFamily: '"Plus Jakarta Sans", sans-serif' }}
+                >
+                  wiiwooh
+                </span>
+              </div>
+              {title && (
+                <span
+                  className="text-xs font-bold tracking-wider text-white uppercase sm:text-sm"
+                  style={{ fontFamily: '"Plus Jakarta Sans", sans-serif' }}
+                >
+                  {title}
+                </span>
+              )}
+              {showTagline && (
+                <span className="hidden text-xs font-medium text-[#7D859E] sm:inline">
+                  Swing<span className="text-[#14D9B5]">.</span> Tilt
+                  <span className="text-[#14D9B5]">.</span> Play
+                  <span className="text-[#14D9B5]">.</span>
+                </span>
+              )}
             </div>
+          ) : (
+            <div aria-hidden="true" className="w-12 shrink-0" />
+          )}
+
+          {headerCenter && <div className="flex items-center justify-center">{headerCenter}</div>}
+
+          {headerRight ?? (
             <span
-              className="text-xs font-bold tracking-wider text-white uppercase sm:text-sm"
-              style={{ fontFamily: '"Plus Jakarta Sans", sans-serif' }}
+              className="text-[11px] font-bold tracking-widest text-[#7D859E]"
+              style={{ fontFamily: '"JetBrains Mono", ui-monospace, monospace' }}
             >
-              {title}
+              PLAYER LINK / {step}
             </span>
-            {showTagline && (
-              <span className="hidden text-xs font-medium text-[#7D859E] sm:inline">
-                Swing<span className="text-[#14D9B5]">.</span> Tilt
-                <span className="text-[#14D9B5]">.</span> Play
-                <span className="text-[#14D9B5]">.</span>
-              </span>
-            )}
-          </div>
-          <span
-            className="text-[11px] font-bold tracking-widest text-[#7D859E]"
-            style={{ fontFamily: '"JetBrains Mono", ui-monospace, monospace' }}
-          >
-            PLAYER LINK / {step}
-          </span>
+          )}
         </header>
 
         {/* Main Body with Left/Right Grip Rails */}

@@ -3,6 +3,14 @@ import { JoinScreen } from "../components/controller/JoinScreen";
 import { MotionPermissionScreen } from "../components/controller/MotionPermissionScreen";
 import { CalibrateScreen } from "../components/controller/CalibrateScreen";
 import { RotateOverlay } from "../components/controller/RotateOverlay";
+import { LobbyWaitScreen } from "../components/controller/LobbyWaitScreen";
+import { PlayScreen } from "../components/controller/PlayScreen";
+import {
+  DEFAULT_DEAD_ZONE,
+  DEFAULT_SENSITIVITY,
+  SettingsScreen,
+} from "../components/controller/SettingsScreen";
+import { StatusScreen } from "../components/controller/StatusScreen";
 
 type DevState =
   | "join"
@@ -13,6 +21,12 @@ type DevState =
   | "permission-unavailable"
   | "calibrate-waiting"
   | "calibrate-success"
+  | "lobby-wait"
+  | "play"
+  | "settings"
+  | "status-disconnected"
+  | "status-reconnecting"
+  | "status-kicked"
   | "rotate";
 
 const STATES: { id: DevState; label: string }[] = [
@@ -24,12 +38,29 @@ const STATES: { id: DevState; label: string }[] = [
   { id: "permission-unavailable", label: "Perm: Unavail" },
   { id: "calibrate-waiting", label: "Cal: Wait" },
   { id: "calibrate-success", label: "Cal: OK" },
+  { id: "lobby-wait", label: "Lobby" },
+  { id: "play", label: "Play" },
+  { id: "settings", label: "Settings" },
+  { id: "status-disconnected", label: "Stat: Disc" },
+  { id: "status-reconnecting", label: "Stat: Recon" },
+  { id: "status-kicked", label: "Stat: Kick" },
   { id: "rotate", label: "Rotate" },
 ];
 
 export default function DevControllerPage() {
   const [state, setState] = useState<DevState>("join");
+  const [returnState, setReturnState] = useState<DevState>("play");
   const [lastEvent, setLastEvent] = useState<string>("none");
+  const [sensitivity, setSensitivity] = useState(DEFAULT_SENSITIVITY);
+  const [deadZone, setDeadZone] = useState(DEFAULT_DEAD_ZONE);
+  const [invertX, setInvertX] = useState(false);
+  const [invertY, setInvertY] = useState(true);
+
+  const openSettingsFrom = (origin: DevState) => {
+    setReturnState(origin);
+    setState("settings");
+    setLastEvent("onOpenSettings()");
+  };
 
   return (
     <div className="relative">
@@ -69,6 +100,79 @@ export default function DevControllerPage() {
           status="success"
           onCalibrate={() => setLastEvent("onCalibrate()")}
           onContinue={() => setLastEvent("onContinue()")}
+        />
+      )}
+
+      {state === "lobby-wait" && (
+        <LobbyWaitScreen
+          roomCode="W7KP"
+          playerName="Maya"
+          playerColor="sky"
+          playerSlot={1}
+          motionReady
+          onOpenSettings={() => openSettingsFrom("lobby-wait")}
+        />
+      )}
+
+      {state === "play" && (
+        <PlayScreen
+          playerName="Maya"
+          playerColor="sky"
+          playerSlot={1}
+          onFire={() => setLastEvent("onFire()")}
+          onRecenter={() => setLastEvent("onRecenter()")}
+          onOpenSettings={() => openSettingsFrom("play")}
+        />
+      )}
+
+      {state === "settings" && (
+        <SettingsScreen
+          playerName="Maya"
+          playerSlot={1}
+          sensitivity={sensitivity}
+          onSensitivityChange={(v) => {
+            setSensitivity(v);
+            setLastEvent(`onSensitivityChange(${v.toFixed(1)})`);
+          }}
+          deadZone={deadZone}
+          onDeadZoneChange={(v) => {
+            setDeadZone(v);
+            setLastEvent(`onDeadZoneChange(${v})`);
+          }}
+          invertX={invertX}
+          onInvertXChange={(v) => {
+            setInvertX(v);
+            setLastEvent(`onInvertXChange(${v})`);
+          }}
+          invertY={invertY}
+          onInvertYChange={(v) => {
+            setInvertY(v);
+            setLastEvent(`onInvertYChange(${v})`);
+          }}
+          onResetDefaults={() => {
+            setSensitivity(DEFAULT_SENSITIVITY);
+            setDeadZone(DEFAULT_DEAD_ZONE);
+            setInvertX(false);
+            setInvertY(true);
+            setLastEvent("onResetDefaults()");
+          }}
+          onDone={() => {
+            setLastEvent("onDone()");
+            setState(returnState);
+          }}
+        />
+      )}
+
+      {state.startsWith("status-") && (
+        <StatusScreen
+          status={
+            state.replace("status-", "") as "disconnected" | "reconnecting" | "kicked"
+          }
+          roomCode="W7KP"
+          retryAttempt={2}
+          maxRetries={5}
+          onReconnect={() => setLastEvent("onReconnect()")}
+          onJoinAnotherRoom={() => setLastEvent("onJoinAnotherRoom()")}
         />
       )}
 
