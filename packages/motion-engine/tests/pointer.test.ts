@@ -1,9 +1,11 @@
 import { describe, expect, it } from "vitest";
 import { calibrate, fromEuler, multiply, toPointer, transpose } from "../src";
 
-// Phone upright, back facing north (towards the host).
+// Phone upright, back facing reference +y (towards the host).
 const neutral = { alpha: 0, beta: 90, gamma: 0 };
-const cal = calibrate(neutral, 0)!;
+const result = calibrate(neutral, 0);
+if (!result.ok) throw new Error(result.reason);
+const cal = result.state;
 
 describe("rotation", () => {
   it("R times its transpose is identity", () => {

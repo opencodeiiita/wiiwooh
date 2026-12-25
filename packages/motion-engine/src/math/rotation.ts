@@ -1,6 +1,8 @@
-// Row-major 3x3 matrices. A matrix from fromEuler() maps DEVICE vectors into the WORLD frame.
+// Row-major 3x3 matrices. A matrix from fromEuler() maps DEVICE vectors into the REFERENCE frame.
 // Device: x = right of screen, y = top of screen, z = out of the screen.
-// World (W3C): x = east, y = north, z = up.
+// Reference: z = up (against gravity); x and y are horizontal. Their heading is only
+// east/north for absolute orientation. Relative events may start at any heading,
+// which is why the pointer uses the difference from calibration.
 export type Mat3 = [number, number, number, number, number, number, number, number, number];
 export type Vec3 = [number, number, number];
 

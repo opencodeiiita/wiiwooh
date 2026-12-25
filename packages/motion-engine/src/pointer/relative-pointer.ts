@@ -3,7 +3,7 @@ import { apply, fromEuler, type Mat3 } from "../math/rotation";
 const RAD = Math.PI / 180;
 const RANGE_X = 25 * RAD; // turn this far from centre to reach the edge
 const RANGE_Y = 18 * RAD;
-const MAX_NEUTRAL_PITCH = 60 * RAD; // nearer to vertical, yaw is too noisy to calibrate on
+const MAX_NEUTRAL_PITCH = 60 * RAD; // provisional: confirm on real phones
 
 export type OrientationSample = { alpha: number | null; beta: number | null; gamma: number | null };
 export type CalibrationState = { referenceRotation: Mat3; sensitivity: number; calibratedAt: number };
@@ -14,17 +14,23 @@ function rotationOf({ alpha, beta, gamma }: OrientationSample): Mat3 | null {
   return fromEuler(alpha, beta, gamma);
 }
 
-/** Where the back of the phone points (device -Z), as world yaw and pitch. */
+/** Where the back of the phone points (device -Z), as yaw and pitch in the reference frame. */
 function aimOf(m: Mat3) {
   const [x, y, z] = apply(m, [0, 0, -1]);
   return { yaw: Math.atan2(x, y), pitch: Math.asin(Math.max(-1, Math.min(1, z))) };
 }
 
-export function calibrate(sample: OrientationSample, calibratedAt: number, sensitivity = 1): CalibrationState | null {
+export type CalibrationFailure = "invalid-reading" | "invalid-settings" | "too-steep";
+export type CalibrationResult =
+  | { ok: true; state: CalibrationState }
+  | { ok: false; reason: CalibrationFailure };
+
+export function calibrate(sample: OrientationSample, calibratedAt: number, sensitivity = 1): CalibrationResult {
   const referenceRotation = rotationOf(sample);
-  if (!referenceRotation || !isValidSettings(sensitivity, calibratedAt)) return null;
-  if (Math.abs(aimOf(referenceRotation).pitch) > MAX_NEUTRAL_PITCH) return null;
-  return { referenceRotation, sensitivity, calibratedAt };
+  if (!referenceRotation) return { ok: false, reason: "invalid-reading" };
+  if (!isValidSettings(sensitivity, calibratedAt)) return { ok: false, reason: "invalid-settings" };
+  if (Math.abs(aimOf(referenceRotation).pitch) > MAX_NEUTRAL_PITCH) return { ok: false, reason: "too-steep" };
+  return { ok: true, state: { referenceRotation, sensitivity, calibratedAt } };
 }
 
 const isValidSettings = (sensitivity: number, calibratedAt: number) =>
