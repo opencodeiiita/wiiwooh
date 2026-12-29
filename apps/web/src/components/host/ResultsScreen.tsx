@@ -139,6 +139,67 @@ function HostBrandMark() {
   );
 }
 
+function PartyBackdrop() {
+  return (
+    <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
+      {/* Left Party Popper / Confetti Burst */}
+      <svg
+        viewBox="0 0 320 320"
+        className="absolute -left-8 top-12 size-64 opacity-45 sm:left-4 sm:top-14 sm:size-80"
+        fill="none"
+      >
+        <path
+          d="M34 270L88 184l48 48-102 38z"
+          fill="#5B4BFF"
+          fillOpacity="0.35"
+          stroke="#A5B4FC"
+          strokeOpacity="0.5"
+          strokeWidth="2"
+          strokeLinejoin="round"
+        />
+        <path d="M52 246l36-22 14 14-38 22z" fill="#FBBF24" fillOpacity="0.55" />
+        {/* Confetti ribbons & dots */}
+        <path d="M126 168c16-24 42-30 64-18" stroke="#14D9B5" strokeWidth="3.5" strokeLinecap="round" />
+        <path d="M112 138c8-28 28-48 56-56" stroke="#FBBF24" strokeWidth="3.5" strokeLinecap="round" />
+        <path d="M150 200c24-8 52-2 72 16" stroke="#F472B6" strokeWidth="3.5" strokeLinecap="round" />
+        <circle cx="196" cy="112" r="5" fill="#38BDF8" />
+        <circle cx="232" cy="158" r="4" fill="#FBBF24" />
+        <circle cx="144" cy="86" r="4.5" fill="#4ADE80" />
+        <rect x="206" y="72" width="10" height="10" rx="2" transform="rotate(28 206 72)" fill="#FB923C" />
+        <rect x="166" y="136" width="9" height="9" rx="2" transform="rotate(-18 166 136)" fill="#F472B6" />
+        <polygon points="248,108 256,122 240,122" fill="#14D9B5" />
+      </svg>
+
+      {/* Right Party Popper / Confetti Burst */}
+      <svg
+        viewBox="0 0 320 320"
+        className="absolute -right-8 top-12 size-64 -scale-x-100 opacity-45 sm:right-4 sm:top-14 sm:size-80"
+        fill="none"
+      >
+        <path
+          d="M34 270L88 184l48 48-102 38z"
+          fill="#5B4BFF"
+          fillOpacity="0.35"
+          stroke="#A5B4FC"
+          strokeOpacity="0.5"
+          strokeWidth="2"
+          strokeLinejoin="round"
+        />
+        <path d="M52 246l36-22 14 14-38 22z" fill="#FBBF24" fillOpacity="0.55" />
+        <path d="M126 168c16-24 42-30 64-18" stroke="#38BDF8" strokeWidth="3.5" strokeLinecap="round" />
+        <path d="M112 138c8-28 28-48 56-56" stroke="#FB923C" strokeWidth="3.5" strokeLinecap="round" />
+        <path d="M150 200c24-8 52-2 72 16" stroke="#4ADE80" strokeWidth="3.5" strokeLinecap="round" />
+        <circle cx="196" cy="112" r="5" fill="#F472B6" />
+        <circle cx="232" cy="158" r="4" fill="#14D9B5" />
+        <circle cx="144" cy="86" r="4.5" fill="#FBBF24" />
+        <rect x="206" y="72" width="10" height="10" rx="2" transform="rotate(28 206 72)" fill="#38BDF8" />
+        <rect x="166" y="136" width="9" height="9" rx="2" transform="rotate(-18 166 136)" fill="#FBBF24" />
+        <polygon points="248,108 256,122 240,122" fill="#F472B6" />
+      </svg>
+    </div>
+  );
+}
+
 function WinnerCrown() {
   return (
     <div
@@ -271,8 +332,12 @@ function PodiumCard({
           </span>
           <span className="size-1 rounded-full bg-[#232842]" aria-hidden="true" />
           <h2
-            className="truncate text-xl font-bold tracking-tight text-white sm:text-2xl"
-            style={{ fontFamily: '"Plus Jakarta Sans", sans-serif' }}
+            className={
+              entry.isWinner
+                ? "font-pixel truncate text-base tracking-wide text-[#FEF3C7] sm:text-lg"
+                : "truncate text-xl font-bold tracking-tight text-white sm:text-2xl"
+            }
+            style={entry.isWinner ? undefined : { fontFamily: '"Plus Jakarta Sans", sans-serif' }}
           >
             {entry.name}
           </h2>
@@ -340,8 +405,10 @@ export default function ResultsScreen({
           "radial-gradient(60% 45% at 50% 28%, rgba(91,75,255,0.16) 0%, rgba(20,217,181,0.05) 45%, transparent 75%)",
       }}
     >
+      <PartyBackdrop />
+
       {/* Top Bar */}
-      <header className="mx-auto flex w-full max-w-6xl items-center justify-between border-b border-[#232842] pb-3">
+      <header className="relative z-10 mx-auto flex w-full max-w-6xl items-center justify-between border-b border-[#232842] pb-3">
         <div className="flex items-center gap-3">
           <HostBrandMark />
           <span
@@ -377,7 +444,7 @@ export default function ResultsScreen({
       </header>
 
       {/* Main Results Content */}
-      <main className="mx-auto flex w-full max-w-4xl flex-1 flex-col items-center justify-center py-3">
+      <main className="relative z-10 mx-auto flex w-full max-w-4xl flex-1 flex-col items-center justify-center py-3">
         <span
           className="inline-flex items-center gap-2 rounded-full border border-[#5B4BFF]/35 bg-[#5B4BFF]/12 px-3.5 py-1 text-[11px] font-bold tracking-[0.18em] text-[#C5CBDB] uppercase"
           style={{ fontFamily: '"JetBrains Mono", ui-monospace, monospace' }}
@@ -386,10 +453,7 @@ export default function ResultsScreen({
           {gameLabel}
         </span>
 
-        <h1
-          className="mt-2 bg-gradient-to-b from-white via-[#F2F4F8] to-[#A5B4FC] bg-clip-text text-center text-3xl font-extrabold tracking-tight text-transparent sm:text-5xl"
-          style={{ fontFamily: '"Plus Jakarta Sans", sans-serif' }}
-        >
+        <h1 className="font-pixel mt-3 bg-gradient-to-b from-[#FEF3C7] via-[#FBBF24] to-[#F59E0B] bg-clip-text text-center text-2xl leading-snug tracking-wide text-transparent drop-shadow-[0_4px_20px_rgba(251,191,36,0.28)] sm:text-4xl">
           {headline}
         </h1>
 
