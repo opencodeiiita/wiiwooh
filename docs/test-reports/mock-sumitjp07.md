@@ -15,6 +15,9 @@
 **Expected:** Pressing `F` or `T` starts a fresh 10-second round of that game.
 **Actual:** The `round ended:` JSON clears from the `MOCK` box, but the game stays frozen at `0` / `0:00` with the end banner and old scores until you switch to another scene (`P`) and back.
 
+**Screenshot:**
+![Bug 1: Fruit Slash frozen after round end and off-center after resize](https://github.com/user-attachments/assets/0208e851-4793-46d3-9cc3-09f185e62c6a)
+
 ## Bug 2: Fruit Slash TIME'S UP! banner clips at 420x720 and stays off-center after resize
 
 **Steps:**
@@ -25,6 +28,9 @@
 **Expected:** `TIME'S UP!` scales and re-centers to fit the viewport.
 **Actual:** At `420x720`, `TIME'S UP!` keeps a fixed `64px` size and clips off the right edge of the canvas. Resizing back to `1280x720` leaves the banner shifted off-center to the left.
 
+**Screenshot:**
+![Bug 2: Fruit Slash TIME'S UP banner clips at 420x720](https://github.com/user-attachments/assets/e3c27184-e8ca-4cbf-84ed-06f7c8c5e1c7)
+
 ## Bug 3: MOCK overlay overlaps Target Rush title, upper-left play area, and center timer
 
 **Steps:**
@@ -33,6 +39,10 @@
 
 **Expected:** The `MOCK` box stays clear of game text, targets, and the timer.
 **Actual:** In Target Rush (`1280x720`), the `MOCK` box covers the top-left `TARGET RUSH` header and upper-left target area. Once `round ended:` appears at `1280x720` (or during active play at `420x720`), the `MOCK` box overlaps the center timer (`TIME LEFT 0` / `0:00`).
+
+**Screenshots:**
+![Bug 3: MOCK overlay overlaps Target Rush at 1280x720](https://github.com/user-attachments/assets/d6073197-ce2a-4ee6-b20f-87042d9781be)
+![Bug 3: MOCK overlay overlaps center timer at 420x720](https://github.com/user-attachments/assets/c567651a-5bc8-4b67-998a-d8e4fc8a8afb)
 
 ## Other checks
 
