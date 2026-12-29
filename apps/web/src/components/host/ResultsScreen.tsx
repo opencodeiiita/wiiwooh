@@ -1,10 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import {
-  rankResults,
-  type PlayerResult,
-  type RankedResult,
-  type ResultPlayer,
-} from "./ranking";
+import { rankResults, type PlayerResult, type RankedResult, type ResultPlayer } from "./ranking";
 
 export type { PlayerResult, ResultPlayer };
 
@@ -22,23 +17,11 @@ function PlayerMark({ entry, size }: { entry: RankedResult; size: number }) {
   const shape = SHAPES[entry.playerIndex % SHAPES.length];
   const color = entry.player.color;
   return (
-    <svg
-      width={size}
-      height={size}
-      viewBox="0 0 24 24"
-      aria-hidden="true"
-      className="shrink-0"
-    >
+    <svg width={size} height={size} viewBox="0 0 24 24" aria-hidden="true" className="shrink-0">
       {shape === "circle" && <circle cx="12" cy="12" r="9" fill={color} />}
-      {shape === "triangle" && (
-        <path d="M12 3 L22 20 L2 20 Z" fill={color} />
-      )}
-      {shape === "diamond" && (
-        <path d="M12 2 L22 12 L12 22 L2 12 Z" fill={color} />
-      )}
-      {shape === "square" && (
-        <rect x="4" y="4" width="16" height="16" rx="2" fill={color} />
-      )}
+      {shape === "triangle" && <path d="M12 3 L22 20 L2 20 Z" fill={color} />}
+      {shape === "diamond" && <path d="M12 2 L22 12 L12 22 L2 12 Z" fill={color} />}
+      {shape === "square" && <rect x="4" y="4" width="16" height="16" rx="2" fill={color} />}
     </svg>
   );
 }
@@ -72,9 +55,7 @@ function PodiumCard({ entry }: { entry: RankedResult }) {
     <article
       aria-label={`Rank ${entry.rank}: ${entry.player.name}, ${entry.score} points${entry.disconnected ? ", disconnected" : ""}`}
       className={`relative flex w-44 flex-col items-center rounded-2xl border bg-surface px-4 pb-6 text-center sm:w-52 ${
-        isWinner
-          ? "border-line pt-10 shadow-[0_0_60px_rgba(255,209,102,0.15)]"
-          : "border-line pt-8"
+        isWinner ? "border-line pt-10 shadow-[0_0_60px_rgba(255,209,102,0.15)]" : "border-line pt-8"
       } ${entry.disconnected ? "opacity-50 grayscale" : ""}`}
       style={isWinner ? { borderColor: "#ffd166" } : undefined}
     >
@@ -83,22 +64,16 @@ function PodiumCard({ entry }: { entry: RankedResult }) {
           👑
         </span>
       )}
-      <span className="font-pixel text-3xl text-ink">
-        {String(entry.rank).padStart(2, "0")}
-      </span>
+      <span className="font-pixel text-3xl text-ink">{String(entry.rank).padStart(2, "0")}</span>
       <div className="mt-4">
         <PlayerMark entry={entry} size={isWinner ? 56 : 44} />
       </div>
       <p className="mt-3 max-w-full truncate text-lg font-bold text-ink">
-        <span className="mr-2 font-mono text-sm text-muted">
-          P{entry.playerIndex + 1}
-        </span>
+        <span className="mr-2 font-mono text-sm text-muted">P{entry.playerIndex + 1}</span>
         {entry.player.name}
       </p>
       <p className="mt-1 font-pixel text-2xl text-ink">{score}</p>
-      <p className="font-mono text-[11px] tracking-[0.2em] text-muted">
-        POINTS
-      </p>
+      <p className="font-mono text-[11px] tracking-[0.2em] text-muted">POINTS</p>
       {isWinner && (
         <span className="mt-3 rounded-full bg-[#2ee6c8] px-3 py-1 font-mono text-[11px] font-bold tracking-widest text-bg">
           WINNER
@@ -160,11 +135,7 @@ function Confetti() {
  * design's Play Again action has no handler in the agreed props, so only
  * Back to Lobby is rendered rather than a dead button.
  */
-export default function ResultsScreen({
-  players,
-  results,
-  onBackToLobby,
-}: ResultsScreenProps) {
+export default function ResultsScreen({ players, results, onBackToLobby }: ResultsScreenProps) {
   const ranked = useMemo(() => rankResults(players, results), [players, results]);
   const [reactions, setReactions] = useState<Record<string, boolean>>({});
   const [shareStatus, setShareStatus] = useState("");
@@ -174,8 +145,7 @@ export default function ResultsScreen({
   const rest = ranked.slice(3);
   // Winner in the centre, runner-up left, third right. With a tie at the
   // top both winners stay on the podium at winner height.
-  const podiumOrder =
-    podium.length === 3 ? [podium[1], podium[0], podium[2]] : podium;
+  const podiumOrder = podium.length === 3 ? [podium[1], podium[0], podium[2]] : podium;
 
   const heading =
     ranked.length === 0
@@ -206,12 +176,8 @@ export default function ResultsScreen({
   return (
     <main className="relative flex min-h-full flex-col items-center overflow-hidden bg-bg px-6 py-12 font-sans">
       {ranked.length > 0 && <Confetti />}
-      <p className="font-mono text-xs tracking-[0.35em] text-muted">
-        RESULTS
-      </p>
-      <h1 className="mt-3 text-center font-pixel text-4xl text-ink sm:text-5xl">
-        {heading}
-      </h1>
+      <p className="font-mono text-xs tracking-[0.35em] text-muted">RESULTS</p>
+      <h1 className="mt-3 text-center font-pixel text-4xl text-ink sm:text-5xl">{heading}</h1>
 
       {ranked.length === 0 ? (
         <p className="mt-8 max-w-sm text-center text-muted">
@@ -241,9 +207,7 @@ export default function ResultsScreen({
                     {String(entry.rank).padStart(2, "0")}
                   </span>
                   <PlayerMark entry={entry} size={24} />
-                  <span className="font-mono text-sm text-muted">
-                    P{entry.playerIndex + 1}
-                  </span>
+                  <span className="font-mono text-sm text-muted">P{entry.playerIndex + 1}</span>
                   <span className="min-w-0 flex-1 truncate font-bold text-ink">
                     {entry.player.name}
                   </span>
@@ -252,9 +216,7 @@ export default function ResultsScreen({
                       DISCONNECTED
                     </span>
                   )}
-                  <span className="font-pixel text-lg text-ink">
-                    {entry.score}
-                  </span>
+                  <span className="font-pixel text-lg text-ink">{entry.score}</span>
                 </li>
               ))}
             </ol>
@@ -296,13 +258,9 @@ export default function ResultsScreen({
                 type="button"
                 aria-pressed={active}
                 aria-label={`React with ${emoji}`}
-                onClick={() =>
-                  setReactions((prev) => ({ ...prev, [emoji]: !active }))
-                }
+                onClick={() => setReactions((prev) => ({ ...prev, [emoji]: !active }))}
                 className={`rounded-full border px-3 py-1.5 text-lg transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
-                  active
-                    ? "border-accent bg-wash"
-                    : "border-line bg-surface hover:bg-wash"
+                  active ? "border-accent bg-wash" : "border-line bg-surface hover:bg-wash"
                 }`}
               >
                 {emoji}

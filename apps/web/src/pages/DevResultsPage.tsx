@@ -1,9 +1,6 @@
 import { useState } from "react";
 import ResultsScreen from "../components/host/ResultsScreen";
-import type {
-  PlayerResult,
-  ResultPlayer,
-} from "../components/host/ranking";
+import type { PlayerResult, ResultPlayer } from "../components/host/ranking";
 
 const players: ResultPlayer[] = [
   { id: "p1", name: "Asha", color: "#38b6ff" },
@@ -71,9 +68,7 @@ export default function DevResultsPage() {
             aria-pressed={scenario === key}
             onClick={() => setScenario(key)}
             className={`rounded-full border px-3 py-1 ${
-              scenario === key
-                ? "border-accent text-ink"
-                : "border-line hover:text-ink"
+              scenario === key ? "border-accent text-ink" : "border-line hover:text-ink"
             }`}
           >
             {scenarios[key].label}

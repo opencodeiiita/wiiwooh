@@ -16,12 +16,7 @@ describe("rankResults", () => {
       { playerId: "c", score: 640 },
       { playerId: "d", score: 310, disconnected: true },
     ]);
-    expect(ranked.map((entry) => entry.player.name)).toEqual([
-      "Bala",
-      "Asha",
-      "Chitra",
-      "Dev",
-    ]);
+    expect(ranked.map((entry) => entry.player.name)).toEqual(["Bala", "Asha", "Chitra", "Dev"]);
     expect(ranked.map((entry) => entry.rank)).toEqual([1, 2, 3, 4]);
     expect(ranked[0].playerIndex).toBe(1);
     expect(ranked[3].disconnected).toBe(true);
