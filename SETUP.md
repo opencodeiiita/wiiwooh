@@ -27,7 +27,7 @@ This starts the room server (port 3001) and the web app (port 5173).
 | Page | URL | What it is |
 |---|---|---|
 | Host screen | `https://localhost:5173/host` | Big screen that creates a room and shows the code/QR phones join with |
-| Phone controller | `https://localhost:5173/play` | Phone page for joining a room with its code and using motion as the controller (still being built, see the note below) |
+| Phone controller | `https://localhost:5173/play` | Basic phone controller for joining a room with its code and sending motion input (the full game loop is not connected yet) |
 | Dev controller preview | `https://localhost:5173/dev/controller` | Preview of the controller screens for development, without needing a phone |
 | Mock controller (no phone) | `https://localhost:5173/dev/mock` | Game view fed by your mouse and keyboard instead of a phone |
 | Host with fake players | `https://localhost:5173/host?mock=1` | Host screen with fake players, for testing without phones |
@@ -44,6 +44,7 @@ Without certificates the app falls back to plain `http://`. That is fine for `/h
 | Fire | Click |
 | Swing | Space (direction from your last mouse movement) |
 | Switch player | Keys 1 to 4 |
+| Select game | Keys P (Placeholder), F (Fruit Slash), T (Target Rush) |
 
 Most game and UI issues can be finished without ever touching a phone.
 
@@ -71,7 +72,7 @@ Phone motion sensors only work on HTTPS. We use mkcert to make a certificate you
 5. Restart `npm run dev` and check that the terminal shows an `https://` address.
 6. **Test motion:** on your phone, open `https://<your-LAN-IP>:5173/motion-test.html`, tap **Enable Motion**, and tilt the phone. `Secure context` should be `true` and the values should change.
 
-> The phone controller (`/play`) is still being built, so scanning the QR code on `/host` only shows a placeholder for now.
+> The phone controller (`/play`) is a basic controller, and the full game loop is not connected yet.
 If the QR shows the wrong IP, start with an override: `HOST_IP=192.168.1.23 npm run dev` (PowerShell: `$env:HOST_IP="192.168.1.23"; npm run dev`; Windows CMD: `set HOST_IP=192.168.1.23` then `npm run dev`).
 
 Your IP changes when you switch networks. Re-run step 3 with the new IP.
