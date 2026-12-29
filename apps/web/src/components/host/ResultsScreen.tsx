@@ -26,7 +26,6 @@ function PlayerMark({ entry, size }: { entry: RankedResult; size: number }) {
   );
 }
 
-/** Count up to the final score, unless the viewer prefers reduced motion. */
 function useCountUp(target: number): number {
   const [value, setValue] = useState(0);
   useEffect(() => {
@@ -129,12 +128,6 @@ function Confetti() {
   );
 }
 
-/**
- * Host results screen (design H6). Purely presentational: everything it
- * shows comes from props, so the host page owns the room state. The
- * design's Play Again action has no handler in the agreed props, so only
- * Back to Lobby is rendered rather than a dead button.
- */
 export default function ResultsScreen({ players, results, onBackToLobby }: ResultsScreenProps) {
   const ranked = useMemo(() => rankResults(players, results), [players, results]);
   const [reactions, setReactions] = useState<Record<string, boolean>>({});
@@ -143,8 +136,6 @@ export default function ResultsScreen({ players, results, onBackToLobby }: Resul
   const winners = ranked.filter((entry) => entry.rank === 1);
   const podium = ranked.slice(0, 3);
   const rest = ranked.slice(3);
-  // Winner in the centre, runner-up left, third right. With a tie at the
-  // top both winners stay on the podium at winner height.
   const podiumOrder = podium.length === 3 ? [podium[1], podium[0], podium[2]] : podium;
 
   const heading =
@@ -168,7 +159,6 @@ export default function ResultsScreen({ players, results, onBackToLobby }: Resul
         setShareStatus("Result copied to clipboard");
       }
     } catch {
-      // Sharing was cancelled or is unavailable; leave the screen as-is.
       setShareStatus("");
     }
   }
