@@ -18,12 +18,6 @@ export interface RankedResult {
   rank: number;
 }
 
-/**
- * Join results to players and rank them, highest score first.
- * Results for unknown players are ignored, a player's first result
- * wins if duplicated, and tied scores share a rank (1, 1, 3) while
- * keeping their original order, so a top tie produces two winners.
- */
 export function rankResults(players: ResultPlayer[], results: PlayerResult[]): RankedResult[] {
   const indexById = new Map(players.map((player, index) => [player.id, index]));
   const seen = new Set<string>();
