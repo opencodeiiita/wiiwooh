@@ -56,4 +56,16 @@ describe("rankResults", () => {
     expect(ranked).toHaveLength(1);
     expect(ranked[0].score).toBe(100);
   });
+
+  it("ranks negative scores after zero and positive scores", () => {
+    const ranked = rankResults(players, [
+      { playerId: "a", score: -120 },
+      { playerId: "b", score: 250 },
+      { playerId: "c", score: 0 },
+      { playerId: "d", score: -50 },
+    ]);
+    expect(ranked.map((entry) => entry.player.id)).toEqual(["b", "c", "d", "a"]);
+    expect(ranked.map((entry) => entry.score)).toEqual([250, 0, -50, -120]);
+    expect(ranked.map((entry) => entry.rank)).toEqual([1, 2, 3, 4]);
+  });
 });
