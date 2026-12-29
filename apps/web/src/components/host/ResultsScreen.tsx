@@ -194,8 +194,8 @@ function PodiumCard({
 
   return (
     <article
-      className={`animate-join relative flex flex-col justify-between rounded-2xl border bg-[#121526] p-5 transition-all ${
-        elevated ? "min-h-[256px] sm:min-h-[272px]" : "min-h-[212px] sm:min-h-[224px]"
+      className={`animate-join relative flex flex-col justify-between rounded-2xl border bg-[#121526] p-4 transition-all ${
+        elevated ? "min-h-[208px] sm:min-h-[224px]" : "min-h-[176px] sm:min-h-[188px]"
       } ${
         entry.isWinner
           ? "border-[#5B4BFF] shadow-[0_0_32px_rgba(91,75,255,0.22)]"
@@ -224,7 +224,7 @@ function PodiumCard({
       </div>
 
       {/* Player Seat + Name + Score */}
-      <div className="mt-4 flex flex-col gap-1">
+      <div className="mt-2.5 flex flex-col gap-0.5">
         <span
           className="text-xs font-bold tracking-widest uppercase"
           style={{
@@ -255,7 +255,7 @@ function PodiumCard({
       </div>
 
       {/* Winner / Disconnected Status Footer */}
-      <div className="mt-4 flex min-h-7 flex-wrap items-center gap-2">
+      <div className="mt-3 flex min-h-7 flex-wrap items-center gap-2">
         {entry.isWinner && (
           <span
             className="inline-flex items-center gap-1.5 rounded-lg bg-[#14D9B5] px-2.5 py-1 text-[11px] font-bold tracking-wider text-[#0D1117] uppercase"
@@ -293,11 +293,11 @@ export default function ResultsScreen({
 
   return (
     <div
-      className="flex min-h-screen w-full flex-col justify-between bg-[#0D1117] px-6 py-5 text-white sm:px-10 sm:py-7"
+      className="flex min-h-screen w-full flex-col justify-between bg-[#0D1117] px-6 py-4 text-white sm:px-10 sm:py-5"
       style={{ fontFamily: '"Inter", system-ui, sans-serif' }}
     >
       {/* Top Bar */}
-      <header className="mx-auto flex w-full max-w-6xl items-center justify-between border-b border-[#232842] pb-4">
+      <header className="mx-auto flex w-full max-w-6xl items-center justify-between border-b border-[#232842] pb-3">
         <div className="flex items-center gap-3">
           <HostBrandMark />
           <span
@@ -334,7 +334,7 @@ export default function ResultsScreen({
       </header>
 
       {/* Main Results Content */}
-      <main className="mx-auto flex w-full max-w-4xl flex-1 flex-col items-center justify-center py-6">
+      <main className="mx-auto flex w-full max-w-4xl flex-1 flex-col items-center justify-center py-3">
         <span
           className="text-xs font-bold tracking-[0.2em] text-[#7D859E] uppercase"
           style={{ fontFamily: '"JetBrains Mono", ui-monospace, monospace' }}
@@ -359,7 +359,7 @@ export default function ResultsScreen({
           <>
             {/* Podium Grid */}
             <div
-              className={`mt-8 grid w-full items-end gap-4 sm:gap-5 ${
+              className={`mt-5 grid w-full items-end gap-4 sm:gap-5 ${
                 podiumOrder.length === 1
                   ? "max-w-xs grid-cols-1"
                   : podiumOrder.length === 2
@@ -378,7 +378,7 @@ export default function ResultsScreen({
 
             {/* 4th Place Row */}
             {fourth && (
-              <div className="animate-join mt-4 flex w-full items-center justify-between gap-4 rounded-2xl border border-[#232842] bg-[#121526] px-5 py-3.5">
+              <div className="animate-join mt-3 flex w-full items-center justify-between gap-4 rounded-2xl border border-[#232842] bg-[#121526] px-5 py-3">
                 <div className="flex items-center gap-4">
                   <span
                     className="text-lg font-bold"
@@ -422,7 +422,7 @@ export default function ResultsScreen({
         )}
 
         {/* Action Buttons */}
-        <div className="mt-8 flex flex-wrap items-center justify-center gap-3.5">
+        <div className="mt-5 flex flex-wrap items-center justify-center gap-3.5">
           {onPlayAgain && (
             <button
               type="button"

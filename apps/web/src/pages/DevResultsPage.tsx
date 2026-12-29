@@ -80,7 +80,7 @@ export default function DevResultsPage() {
   const current = PRESETS[preset];
 
   return (
-    <div className="relative">
+    <div className="relative pb-12">
       <ResultsScreen
         players={current.players}
         results={current.results}
