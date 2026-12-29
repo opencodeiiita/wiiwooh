@@ -30,7 +30,6 @@ describe("rankResults", () => {
       { playerId: "c", score: 500 },
     ]);
     expect(ranked.map((entry) => entry.rank)).toEqual([1, 1, 3]);
-    // Tie order follows the order results arrived in.
     expect(ranked[0].player.id).toBe("a");
     expect(ranked[1].player.id).toBe("b");
   });
