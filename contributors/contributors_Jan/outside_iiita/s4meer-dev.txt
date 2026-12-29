@@ -1,0 +1,10 @@
+Name: Sameer
+GitHub Username: s4meer-dev
+Discord: fw.sameer
+College / Year: KLH University / 2nd Year
+Devices you can test on (phone model + browser): OPPO CPH2527 (Android Chrome), Windows Desktop Chrome
+Something interesting about me: 2nd year CSE (AI & ML) student who enjoys building full-stack apps and late-night open-source sprints.
+
+Quick Question :
+If you could save one avenger from doomsday who will it be ?
+Spider-Man
