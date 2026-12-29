@@ -15,6 +15,8 @@ cd wiiwooh
 npm ci
 ```
 
+The commands in this guide work in Windows CMD and PowerShell as well as in macOS/Linux terminals (bash/zsh), unless a step gives separate Windows and macOS/Linux variants.
+
 ## 2. Run
 
 ```bash
@@ -22,11 +24,13 @@ npm run dev
 ```
 This starts the room server (port 3001) and the web app (port 5173).
 
-| Page | URL |
-|---|---|
-| Host screen | `https://localhost:5173/host` |
-| Mock controller (no phone) | `https://localhost:5173/dev/mock` |
-| Host with fake players | `https://localhost:5173/host?mock=1` |
+| Page | URL | What it is |
+|---|---|---|
+| Host screen | `https://localhost:5173/host` | Big screen that creates a room and shows the code/QR phones join with |
+| Phone controller | `https://localhost:5173/play` | Phone page for joining a room with its code and using motion as the controller (still being built, see the note below) |
+| Dev controller preview | `https://localhost:5173/dev/controller` | Preview of the controller screens for development, without needing a phone |
+| Mock controller (no phone) | `https://localhost:5173/dev/mock` | Game view fed by your mouse and keyboard instead of a phone |
+| Host with fake players | `https://localhost:5173/host?mock=1` | Host screen with fake players, for testing without phones |
 
 Without certificates the app falls back to plain `http://`. That is fine for `/host` and `/dev/mock`, but **phones will not give motion data over HTTP**.
 
@@ -54,7 +58,7 @@ Phone motion sensors only work on HTTPS. We use mkcert to make a certificate you
    ```bash
    mkcert -install
    ```
-2. **Find your computer's LAN IP:** Windows `ipconfig`, macOS/Linux `ifconfig` or `ip a`. Use the Wi-Fi adapter, not WSL, Docker or VPN.
+2. **Find your computer's LAN IP:** Windows (CMD or PowerShell) `ipconfig` and use the IPv4 address of your Wi-Fi adapter; macOS `ipconfig getifaddr en0`; Linux `hostname -I` or `ip a`. Use the Wi-Fi adapter, not WSL, Docker or VPN.
 3. **Create the certificate** in the repo root (replace the IP):
    ```bash
    mkdir certs
@@ -68,7 +72,7 @@ Phone motion sensors only work on HTTPS. We use mkcert to make a certificate you
 6. **Test motion:** on your phone, open `https://<your-LAN-IP>:5173/motion-test.html`, tap **Enable Motion**, and tilt the phone. `Secure context` should be `true` and the values should change.
 
 > The phone controller (`/play`) is still being built, so scanning the QR code on `/host` only shows a placeholder for now.
-If the QR shows the wrong IP, start with an override: `HOST_IP=192.168.1.23 npm run dev` (PowerShell: `$env:HOST_IP="192.168.1.23"; npm run dev`).
+If the QR shows the wrong IP, start with an override: `HOST_IP=192.168.1.23 npm run dev` (PowerShell: `$env:HOST_IP="192.168.1.23"; npm run dev`; Windows CMD: `set HOST_IP=192.168.1.23` then `npm run dev`).
 
 Your IP changes when you switch networks. Re-run step 3 with the new IP.
 
@@ -89,5 +93,8 @@ Your IP changes when you switch networks. Re-run step 3 with the new IP.
 | Phone cannot reach the page | Same Wi-Fi? Allow Node.js through the firewall (Private networks). Campus Wi-Fi often isolates devices: try a phone hotspot |
 | Page loads but motion values stay frozen | Not HTTPS, or the CA is not trusted, or permission was not granted from a tap |
 | iPhone does not list the certificate in Trust Settings | You installed a leaf certificate. Install mkcert's `rootCA.pem` |
-| Port already in use | An old `npm run dev` is still running. Stop it with Ctrl+C |
+| Port already in use (`EADDRINUSE`) | An old `npm run dev` is still running on port 5173 or 3001. Stop it with Ctrl+C in its terminal. To find it: Windows (CMD/PowerShell) `netstat -ano \| findstr :5173`, macOS/Linux `lsof -i :5173` (repeat with `3001` for the server) |
 | TypeScript error about `erasableSyntaxOnly` | No constructor parameter properties, `enum` or `namespace`. Declare fields normally |
+| `node`/`npm` not recognised (Windows) or `command not found` (macOS/Linux) | Close and reopen the terminal after installing Node.js 22, then check `node -v` and `npm -v`. If PowerShell blocks `npm` with an execution-policy error, use `npm.cmd` instead or run the commands in CMD |
+| `npm ci` fails with a Node version or lockfile error | Check `node -v` shows 22 or newer (macOS/Linux: `nvm use`; Windows with nvm-windows: `nvm install 22` then `nvm use 22` in CMD or PowerShell), pull the latest `main`, and retry `npm ci`. Do not delete `package-lock.json` |
+| Page loads but the room does not connect | Make sure `npm run dev` is still running, since it starts both the web app (5173) and the room server (3001), and check its terminal output for errors before reloading |
