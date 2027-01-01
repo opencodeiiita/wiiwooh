@@ -24,11 +24,11 @@
 | Target Rush normal/bonus hit | +10 / +30 registered on targets clicked at their visible centers. |
 | Player switching | P1 scored 10; after switching to P2, its score increased independently to 50. P3/P4 stayed at 0. |
 | Target Rush resize | Canvas resized from 960×720 to 800×600; subsequent normal and bonus clicks still registered. |
-| Target Rush timer/end | Timer reached 0:00; results were P1=10, P2=50, P3=0, P4=0. Post-round input did not change the emitted results. |
+| Target Rush timer/end | Two rounds reached 0:00. First results: P1=10, P2=50, P3/P4=0. Second results: P1=0, P2=165, P3/P4=0. Post-round input did not change either emitted result. |
 | Fruit Slash fruit and bomb | Visible fruit cut registered +10; bomb cut reduced P2 from 30 to 0 twice. Combo swings produced larger score increments. |
 | Fruit Slash player switching | P1 stayed at 30 while P2's score changed independently. |
 | Fruit Slash resize/end | Resizing was attempted and cuts continued. The cloud's software-rendered environment was slow, so full round-end timing could not be verified within this pass. This is an environment limitation, not a confirmed game bug. |
 
-Target Rush penalty target and all four player input controls were not fully verified in the first round. Further checks are recommended on a normal hardware-accelerated browser.
+In the second Target Rush round, a penalty hit reduced P2 from 130 to 115 (-15), and targets still registered after resizing from 800×600 to 640×480. No browser page errors were emitted in the second pass. Direct P3/P4 input controls were not tested. Further checks are recommended on a normal hardware-accelerated browser.
 
-Existing Vitest suite: 94 tests passed across 10 test files. No code or dependency changes were made.
+Existing Vitest suite: 94 tests passed across 10 test files. Typecheck and lint passed. No code or dependency changes were made.
