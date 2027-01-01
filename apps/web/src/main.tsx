@@ -6,6 +6,7 @@ import HostPage from "./pages/HostPage";
 import DevMockPage from "./pages/DevMockPage";
 import DevControllerPage from "./pages/DevControllerPage";
 import ControllerPage from "./pages/ControllerPage";
+import DevResultsPage from "./pages/DevResultsPage";
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
@@ -15,6 +16,7 @@ createRoot(document.getElementById("root")!).render(
         <Route path="/play" element={<ControllerPage />} />
         {import.meta.env.DEV && <Route path="/dev/mock" element={<DevMockPage />} />}
         {import.meta.env.DEV && <Route path="/dev/controller" element={<DevControllerPage />} />}
+        {import.meta.env.DEV && <Route path="/dev/results" element={<DevResultsPage />} />}
 	<Route path="*" element={<Navigate to="/host" replace />} />
       </Routes>
     </BrowserRouter>
